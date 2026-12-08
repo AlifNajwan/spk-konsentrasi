@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPK Pemilihan Konsentrasi Mahasiswa — SAW &amp; WP</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B18;--sf:#0E1730;--sf2:#152142;--ln:rgba(122,144,255,.18);--ln2:rgba(122,144,255,.34);--b:#4D7CFE;--c:#22D3EE;--g:#A8E619;--m:#F43F8E;--a:#FFB224;--v:#8B5CF6;--ok:#2FD980;--bad:#FF5D5D;--t:#EAF0FF;--u:#93A0C4;--d:#5D6A93;--p:#F8F4E9;--pi:#1C2338;--D:'Space Grotesk','Segoe UI',sans-serif;--B:'Plus Jakarta Sans','Segoe UI',sans-serif;--M:'JetBrains Mono',Consolas,monospace;--nv:70px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:16px/1.6 var(--B);overflow-x:hidden}
+::selection{background:var(--g);color:#0A0F1E}
+::-webkit-scrollbar{width:12px;height:10px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--b),var(--c));border:3px solid var(--bg);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--g)}
+*{scrollbar-width:thin;scrollbar-color:var(--b) var(--bg)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}h1,h2,h3,h4{font-family:var(--D);letter-spacing:-.4px}
+.mono{font-family:var(--M)}.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;display:block}
+#bg i:nth-child(1){width:540px;height:540px;left:-150px;top:-130px;background:radial-gradient(circle,rgba(77,124,254,.6),transparent 65%);animation:f1 26s ease-in-out infinite alternate}
+#bg i:nth-child(2){width:460px;height:460px;right:-130px;top:26%;background:radial-gradient(circle,rgba(168,230,25,.28),transparent 65%);animation:f2 32s ease-in-out infinite alternate}
+#bg i:nth-child(3){width:500px;height:500px;left:30%;bottom:-230px;background:radial-gradient(circle,rgba(244,63,142,.26),transparent 65%);animation:f1 38s ease-in-out infinite alternate-reverse}
+@keyframes f1{to{transform:translate(80px,60px) scale(1.1)}}@keyframes f2{to{transform:translate(-70px,-80px) scale(.92)}}
+#gr{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(122,144,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(122,144,255,.05) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse 90% 65% at 50% 8%,#000 30%,transparent 76%);mask-image:radial-gradient(ellipse 90% 65% at 50% 8%,#000 30%,transparent 76%)}
+nav{position:fixed;top:0;left:0;right:0;height:var(--nv);z-index:70;display:flex;align-items:center;background:rgba(7,11,24,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.ni{max-width:1180px;margin:0 auto;padding:0 22px;width:100%;display:flex;align-items:center;gap:16px}
+.br{display:flex;align-items:center;gap:10px}.mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#16224A,#0C1430);border:1px solid var(--ln2);display:grid;place-items:center;color:var(--g);font:700 15px var(--D)}
+.br b{font:700 16px var(--D);display:block}.br small{display:block;font:400 9px var(--M);color:var(--u);letter-spacing:1.3px}
+.na{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:10px;font:800 13.5px var(--D);border:1px solid transparent;transition:.2s;white-space:nowrap}
+.bl{background:linear-gradient(120deg,var(--g),#C6F53F);color:#0A0F1E;box-shadow:0 4px 20px rgba(168,230,25,.3)}.bl:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(168,230,25,.45)}
+.bc{background:linear-gradient(120deg,#3D63F2,var(--c));color:#fff}.bc:hover{transform:translateY(-2px)}
+.bo{border-color:var(--ln2);background:rgba(16,26,51,.6);color:var(--t)}.bo:hover{border-color:var(--c);color:var(--c)}
+.bs{padding:7px 13px;font-size:12.5px;border-radius:9px}
+main{position:relative;z-index:1;padding-top:var(--nv)}
+.hero{padding:60px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eb{display:inline-flex;gap:8px;align-items:center;font:400 11px var(--M);letter-spacing:2px;color:var(--g);border:1px solid rgba(168,230,25,.3);background:rgba(168,230,25,.06);padding:6px 13px;border-radius:99px;margin-bottom:18px}
+.eb i{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 9px var(--g);animation:pu 2s infinite}
+@keyframes pu{50%{opacity:.35}}
+h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.08;margin-bottom:16px}
+.gr{background:linear-gradient(100deg,var(--b),var(--c) 45%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--u);max-width:520px;margin-bottom:24px}
+.stats{display:flex;border:1px solid var(--ln);border-radius:13px;overflow:hidden;background:rgba(16,26,51,.5);max-width:520px}
+.stats div{flex:1;padding:12px 6px;text-align:center;border-right:1px solid var(--ln)}.stats div:last-child{border:0}
+.stats b{display:block;font:700 20px var(--D);color:var(--c)}.stats div:nth-child(2) b{color:var(--g)}.stats div:nth-child(3) b{color:var(--m)}.stats div:nth-child(4) b{color:var(--a)}
+.stats span{font:400 10px var(--M);color:var(--u)}
+.card{background:linear-gradient(160deg,rgba(21,33,66,.9),rgba(12,20,48,.92));border:1px solid var(--ln2);border-radius:18px;padding:22px;box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.ch{display:flex;justify-content:space-between;align-items:center;font:400 10px var(--M);letter-spacing:1.8px;color:var(--u);margin-bottom:14px}
+.live{color:var(--ok);border:1px solid rgba(47,217,128,.35);background:rgba(47,217,128,.07);padding:3px 9px;border-radius:99px}
+.win{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.wi{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:700 15px var(--D);color:var(--h);background:color-mix(in srgb,var(--h) 15%,transparent);border:1px solid color-mix(in srgb,var(--h) 45%,transparent);flex-shrink:0}
+.win h3{font-size:19px;line-height:1.2}.win small{font:400 10px var(--M);color:var(--a);letter-spacing:1.4px}
+.wv{margin-left:auto;text-align:right}.wv b{font:700 30px var(--D);color:var(--g);display:block;line-height:1}.wv span{font:400 9px var(--M);color:var(--u)}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:56px 1fr 58px;gap:9px;align-items:center;font:400 10.5px var(--M)}
+.tk{height:7px;border-radius:5px;background:rgba(122,144,255,.12);overflow:hidden}
+.fl{height:100%;border-radius:5px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.bar span:last-child{text-align:right;color:var(--u)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 16px;position:sticky;top:var(--nv);z-index:40;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.tb{padding:9px 15px;border-radius:99px;border:1px solid var(--ln);font:600 12.5px var(--B);color:var(--u);white-space:nowrap;transition:.2s}
+.tb:hover{color:var(--t);border-color:var(--ln2)}
+.tb.on{background:linear-gradient(120deg,var(--g),#C6F53F);color:#0A0F1E;border-color:transparent;font-weight:800}
+.panel{display:none;padding-bottom:70px;animation:fu .35s both}.panel.on{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}}
+.ph{margin-bottom:16px}.ph h2{font-size:22px}.ph p{color:var(--u);font-size:13.5px;max-width:720px;margin-top:4px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:13px;background:rgba(7,11,24,.5)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.dt{min-width:720px}.dt th,.mx th{font:400 10px var(--M);letter-spacing:.9px;color:var(--u);text-align:left;padding:11px 12px;background:rgba(11,18,38,.9);border-bottom:1px solid var(--ln);white-space:nowrap}
+.dt td,.mx td{padding:8px 12px;border-bottom:1px solid rgba(122,144,255,.08)}
+.dt tr:last-child td,.mx tr:last-child td{border:0}.dt tbody tr:hover{background:rgba(122,144,255,.05)}
+.dt th small{display:block;color:var(--d);font-size:9px}
+.nm{background:none;border:1px solid transparent;border-radius:7px;padding:6px 8px;font:600 13px var(--B);color:var(--t);width:100%;min-width:170px;outline:none}
+.nm:focus{border-color:var(--c);background:rgba(7,11,24,.7)}
+.nu{width:74px;background:rgba(11,18,38,.8);border:1px solid var(--ln);border-radius:8px;padding:7px 8px;font:400 12.5px var(--M);color:var(--t);text-align:right;outline:none;-moz-appearance:textfield}
+.nu::-webkit-outer-spin-button,.nu::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.nu:focus{border-color:var(--c)}.nu.bad{border-color:var(--bad)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--h);box-shadow:0 0 7px var(--h);margin-right:8px}
+.code{font:400 10px var(--M);color:var(--h)}
+.note{font:400 11.5px var(--M);color:var(--d);margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--ln);border-radius:15px;padding:20px;background:rgba(16,26,51,.5)}
+.box h3{font-size:16px;margin-bottom:4px}.box p{font-size:13px;color:var(--u);margin-bottom:12px}
+.fm{font:400 12.5px var(--M);background:rgba(7,11,24,.7);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.fm+.fm{margin-top:7px}.fm em{color:var(--d);font-style:normal;font-size:10.5px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px;line-height:1.2}
+.fr span:first-child{border-bottom:1px solid var(--u);padding:0 4px}.fr span:last-child{padding:0 4px;color:var(--u)}
+.fields{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+.fd label{display:block;font:400 9.5px var(--M);letter-spacing:1.5px;color:var(--u);margin-bottom:5px}
+.fd input{background:rgba(7,11,24,.7);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--t);outline:none}
+.fd input:focus{border-color:var(--c)}
+.seg{display:inline-flex;background:rgba(7,11,24,.7);border:1px solid var(--ln);border-radius:10px;padding:3px;gap:3px}
+.seg button{padding:7px 15px;border-radius:7px;font:700 12.5px var(--D);color:var(--u)}
+.seg button.on{background:linear-gradient(120deg,#3D63F2,var(--c));color:#fff}
+.crow{display:grid;grid-template-columns:44px 1fr 150px 210px 66px;gap:14px;align-items:center;border:1px solid var(--ln);border-radius:13px;padding:13px 16px;background:rgba(11,18,38,.5);margin-bottom:10px}
+.cc{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 12px var(--M);color:var(--h);background:color-mix(in srgb,var(--h) 13%,transparent);border:1px solid color-mix(in srgb,var(--h) 35%,transparent)}
+.ci b{font-size:13.5px;display:block}.ci span{font-size:11px;color:var(--u)}
+.ts{display:inline-flex;border:1px solid var(--ln);border-radius:8px;padding:2px;gap:2px;background:rgba(7,11,24,.6)}
+.ts button{font:400 10px var(--M);padding:5px 9px;border-radius:6px;color:var(--d)}
+.ts .ob{background:rgba(47,217,128,.15);color:var(--ok)}.ts .oc{background:rgba(255,93,93,.15);color:var(--bad)}
+.sl{display:flex;align-items:center;gap:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:5px;flex:1;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--h);cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--h)}
+.ef{text-align:right;font:700 13px var(--M);color:var(--h)}.ef small{display:block;font:400 8.5px var(--M);color:var(--d)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.chip{font:700 11.5px var(--B);padding:7px 13px;border-radius:99px;border:1px solid var(--ln2);color:var(--u);transition:.2s}
+.chip:hover{background:var(--g);color:#0A0F1E;border-color:var(--g)}
+.mx{min-width:660px;font-family:var(--M);font-size:12px}.mx th,.mx td{text-align:right}.mx th:first-child,.mx td:first-child{text-align:left;font-family:var(--B);font-weight:600}
+.mx td.v{color:var(--g);font-weight:700}.mx th small{display:block;font-size:9px}
+.mxh{display:flex;gap:9px;align-items:center;margin:18px 0 8px;font-size:12.5px;color:var(--u)}
+.tag{font:700 12px var(--M);color:#0A0F1E;background:var(--c);padding:3px 9px;border-radius:6px}.tag.g{background:var(--g)}.tag.m{background:var(--m);color:#fff}
+.strip{font:400 12px var(--M);background:rgba(7,11,24,.75);border:1px solid var(--ln2);border-left:3px solid var(--g);border-radius:10px;padding:12px 15px;overflow-x:auto;white-space:nowrap;color:var(--c);margin-top:14px}
+.strip b{color:var(--g)}.strip em{display:block;color:var(--d);font-size:9.5px;letter-spacing:1.3px;font-style:normal;margin-bottom:5px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:11px;align-items:end;margin-bottom:22px}
+.pd{border:1px solid var(--ln);border-radius:13px 13px 4px 4px;padding:14px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--h) 13%,rgba(11,18,38,.6)),rgba(11,18,38,.6));animation:fu .5s backwards}
+.pd b{font-size:12.5px;display:block;min-height:32px;line-height:1.3}
+.pm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;border:2px solid var(--h);color:var(--h);font:700 13px var(--D);background:rgba(7,11,24,.6)}
+.pd.p1{border-color:rgba(255,178,36,.5);padding-top:20px}.pd.p1 .pm{border-color:var(--a);color:var(--a)}
+.pv{font:700 12.5px var(--M);color:var(--h);margin-top:4px}
+.rl{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.rk{display:grid;grid-template-columns:28px 1fr 190px 84px;gap:12px;align-items:center;border:1px solid var(--ln);border-radius:11px;padding:11px 14px;background:rgba(11,18,38,.5)}
+.rk b{font-size:13px;display:block}.rk small{font:400 9.5px var(--M);color:var(--d)}
+.rn{font:700 15px var(--D);color:var(--d);text-align:center}.rk:first-child .rn{color:var(--a)}
+.rv{text-align:right;font:700 13px var(--M)}.rv small{display:block;font:400 9px var(--M);color:var(--d)}
+.chart{border:1px solid var(--ln);border-radius:15px;padding:18px;background:rgba(11,18,38,.5);overflow-x:auto}
+.lg{display:flex;gap:14px;font:400 10.5px var(--M);color:var(--u);margin-bottom:8px}
+.lg span{display:flex;gap:6px;align-items:center}.lg i{width:13px;height:8px;border-radius:3px;background:var(--b)}
+.lg i.h{background:repeating-linear-gradient(45deg,var(--u) 0 3px,rgba(122,144,255,.15) 3px 6px);border:1px solid var(--u)}
+.kes{border:1px solid var(--ln2);border-radius:18px;padding:28px;background:linear-gradient(150deg,rgba(21,33,66,.85),rgba(12,20,48,.9))}
+.kes h3{font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.35;margin-bottom:14px}.kes h3 b{color:var(--g)}
+.kes p{font-size:14px;color:var(--u);line-height:1.85;text-align:justify}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{font:400 10.5px var(--M);padding:6px 12px;border-radius:99px;border:1px solid var(--ln2);color:var(--u)}
+.pill.ok{color:var(--ok);border-color:rgba(47,217,128,.4);background:rgba(47,217,128,.08)}
+.pill.wn{color:var(--a);border-color:rgba(255,178,36,.4);background:rgba(255,178,36,.08)}
+.paper{background:var(--p);color:var(--pi);border-radius:10px;padding:38px 42px;font-size:13px;box-shadow:0 22px 60px rgba(0,0,0,.5);position:relative}
+.paper::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,var(--b),var(--c),var(--g),var(--a),var(--m))}
+.kop{text-align:center;border-bottom:3px double var(--pi);padding-bottom:14px;margin-bottom:16px}
+.kop b{font:700 15px var(--D)}.kop div{font-size:11.5px}.kop small{font-size:10px;color:#5A6178}
+.judul{font:700 16px var(--D);text-align:center;text-decoration:underline;text-underline-offset:4px;margin:14px 0 3px}
+.nom{text-align:center;font:400 10px var(--M);color:#5A6178;margin-bottom:16px}
+.paper h4{font:700 13px var(--D);margin:18px 0 7px;padding-left:8px;border-left:3px solid #3D63F2}
+.paper table{font-size:11px;margin-bottom:5px}.paper th,.paper td{border:1px solid #B9B4A4;padding:5px 8px;text-align:left}
+.paper th{background:#EDE7D6;font:400 9.5px var(--M)}.paper td.n,.paper th.n{text-align:right;font-family:var(--M)}
+.paper tr.top td{background:#E4F0C8;font-weight:700}
+.idg{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;font-size:12px}.idg div{display:flex;gap:6px}.idg span{min-width:120px;color:#5A6178}
+.kotak{background:#EFEAD9;border:1px solid #CFC8B2;border-left:4px solid #3D63F2;border-radius:6px;padding:12px 14px;font-size:12px;line-height:1.75;text-align:justify}
+.ttd{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px;font-size:11.5px;text-align:center}.ttd i{display:block;height:56px}
+.toast{position:fixed;bottom:20px;right:20px;z-index:120;background:linear-gradient(150deg,#182647,#0E1734);border:1px solid var(--ln2);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 44px rgba(0,0,0,.6);animation:ti .3s;max-width:330px}
+@keyframes ti{from{opacity:0;transform:translateX(30px)}}
+footer{border-top:1px solid var(--ln);background:rgba(7,11,24,.85);position:relative;z-index:1;padding:28px 0;font-size:12.5px;color:var(--u)}
+footer b{color:var(--t)}
+#print{display:none}
+@media print{@page{size:A4;margin:13mm}body{background:#fff}body>*:not(#print){display:none!important}#print{display:block!important}#print .paper{box-shadow:none;padding:0;border-radius:0}#print .paper::before{display:none}.paper tr,.kotak,.ttd{page-break-inside:avoid}}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:34px}.grid2{grid-template-columns:1fr}.crow{grid-template-columns:40px 1fr 140px}.crow .sl{grid-column:1/3}.crow .ef{grid-column:3;grid-row:2}}
+@media(max-width:620px){.wrap{padding:0 15px}.rk{grid-template-columns:24px 1fr 76px}.rk .tk{grid-column:1/4}.paper{padding:22px 18px}.idg,.ttd{grid-template-columns:1fr}.pod{gap:6px}.pd b{font-size:11px}.na .btn span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div id="bg"><i></i><i></i><i></i></div><div id="gr"></div>
+<nav><div class="ni">
+<div class="br"><span class="mk">Σ</span><span><b>SPK·Konsentrasi</b><small>S1 INFORMATIKA · UNIMUS</small></span></div>
+<div class="na"><button class="btn bl bs" id="run">▶ <span>Jalankan SAW</span></button><button class="btn bc bs" id="pdf">⎙ <span>Cetak PDF</span></button><button class="btn bo bs" id="rst">↺ <span>Reset</span></button></div>
+</div></nav>
+<main><div class="wrap">
+<div class="hero">
+<div>
+<span class="eb"><i></i>SAW &amp; WEIGHTED PRODUCT · 5 ALTERNATIF · 5 KRITERIA</span>
+<h1>Pilih konsentrasi dengan <span class="gr">hitungan</span>, bukan feeling.</h1>
+<p class="lead">Lima bidang peminatan dibandingkan lewat nilai, tes bakat, minat, quota, dan biaya. Ubah angka atau bobot — matriks, normalisasi, ranking, dan laporan dihitung ulang otomatis.</p>
+<div class="stats"><div><b>5</b><span>ALTERNATIF</span></div><div><b>5</b><span>KRITERIA</span></div><div><b>2</b><span>METODE</span></div><div><b id="sm">100</b><span>Σ BOBOT</span></div></div>
+</div>
+<div class="card"><div class="ch"><span>HASIL AKHIR · <b id="hm">SAW</b></span><span class="live">● LIVE</span></div>
+<div class="win" id="hwin"></div><div class="bars" id="hbars"></div></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<section class="panel on" id="p0"><div class="ph"><h2>Alternatif Konsentrasi</h2><p>Lima bidang peminatan yang dibandingkan. Ubah angka pada tabel, hasil dihitung ulang otomatis. Nilai &amp; Tes Bakat 0–100 · Minat &amp; Quota 1–5 (5 = quota paling longgar) · Biaya juta rupiah/semester.</p></div>
+<div class="tw"><table class="dt"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<div class="note">Data alternatif dapat diedit · nama bidang juga bisa diganti · semua panel ikut terbarui.</div></section>
+<section class="panel" id="p1"><div class="ph"><h2>Kriteria &amp; Metode</h2><p>Pilih metode SPK lalu atur bobot kriteria. Identitas ini ikut tercetak pada laporan.</p></div>
+<div class="fields"><div class="fd"><label>NAMA MAHASISWA</label><input id="nm" style="width:250px" maxlength="60"></div><div class="fd"><label>NIM</label><input id="nim" class="mono" style="width:150px" maxlength="24"></div>
+<div class="fd"><label>METODE SPK</label><div class="seg"><button id="ms" class="on">SAW</button><button id="mw">WP</button></div></div></div>
+<div class="grid2">
+<div class="box"><h3>SAW — Simple Additive Weighting</h3><p>Penjumlahan terbobot atas rating ternormalisasi. Benefit dibagi maksimum kolom, cost dibagi kebalikannya.</p>
+<div class="fm">benefit r<sub>ij</sub> = <span class="fr"><span>x<sub>ij</sub></span><span>max x<sub>j</sub></span></span> · cost r<sub>ij</sub> = <span class="fr"><span>min x<sub>j</sub></span><span>x<sub>ij</sub></span></span></div>
+<div class="fm">V<sub>i</sub> = Σ w<sub>j</sub> · r<sub>ij</sub> <em>// Σw = 1</em></div></div>
+<div class="box"><h3>WP — Weighted Product</h3><p>Perkalian berpangkat. Bobot jadi eksponen: positif untuk benefit, negatif untuk cost, lalu dinormalisasi ke total S.</p>
+<div class="fm">S<sub>i</sub> = Π x<sub>ij</sub><sup>±w<sub>j</sub></sup></div><div class="fm">V<sub>i</sub> = <span class="fr"><span>S<sub>i</sub></span><span>Σ S<sub>i</sub></span></span> <em>// ΣV = 1</em></div></div></div>
+<div class="tw" style="margin-top:18px"><table><thead><tr><th>KODE</th><th>KRITERIA</th><th>SKALA</th><th>JENIS</th><th>PERAN</th></tr></thead><tbody id="kt"></tbody></table></div></section>
+<section class="panel" id="p2"><div class="ph"><h2>Bobot dan Jenis</h2><p>Geser bobot 0–100. Sistem menormalisasi w/Σw otomatis, jadi total tidak wajib 100. Jenis benefit/cost bisa dibalik.</p></div>
+<div id="wl"></div><div class="box" style="margin-top:6px"><h3>Preset skenario</h3><div class="chips" id="ps"></div></div></section>
+<section class="panel" id="p3"><div class="ph"><h2>Perhitungan Otomatis</h2><p id="mn">Matriks keputusan, bobot, dan normalisasi sesuai metode terpilih.</p></div>
+<div class="mxh"><span class="tag">X</span>Matriks keputusan — nilai mentah</div><div class="tw"><table class="mx" id="mx"></table></div>
+<div class="mxh"><span class="tag g" id="rt">R</span><span id="rn"></span></div><div class="tw"><table class="mx" id="mr"></table></div>
+<div class="mxh"><span class="tag m">V</span>Nilai preferensi &amp; perbandingan dua metode</div><div class="tw"><table class="mx" id="mv"></table></div>
+<div class="strip" id="fs"></div></section>
+<section class="panel" id="p4"><div class="ph"><h2>Ranking dan Grafik</h2><p>Urutan dari nilai preferensi tertinggi. Bar bergaris adalah metode pembanding.</p></div>
+<div class="pod" id="pod"></div><div class="rl" id="rl"></div>
+<div class="chart"><div class="lg"><span><i></i>SAW</span><span><i class="h"></i>WP</span></div><svg id="cv" width="740" height="280" viewBox="0 0 740 280"></svg></div></section>
+<section class="panel" id="p5"><div class="ph"><h2>Hasil Akhir</h2><p>Rekomendasi beserta tingkat keyakinan dan kesepakatan antar metode.</p></div><div class="kes" id="ha"></div></section>
+<section class="panel" id="p6"><div class="ph"><h2>Laporan Hasil Keputusan</h2><p>Ringkasan yang ikut tercetak pada PDF. Klik Cetak PDF lalu pilih Save as PDF.</p></div><div id="rp"></div></section>
+<section class="panel" id="p7"><div class="ph"><h2>Kesimpulan Keputusan</h2><p>Kalimat ini dibangkitkan langsung dari angka perhitunganmu.</p></div><div class="kes" id="ks"></div></section>
+</div></main>
+<footer><div class="wrap">Dibuat oleh <b>Alif Najwan Azhim Muntazhar</b> · NIM <b class="mono">13182520049</b> · Reguler B · S1 Informatika, Universitas Muhammadiyah Semarang — <span class="mono">SAW (Fishburn 1967) · WP (Bridgman 1922)</span></div></footer>
+<div id="print"></div>
+<script>
+var $=function(s){return document.querySelector(s)},cl=function(v,a,b){return Math.min(b,Math.max(a,v))},
+f=function(n,d){return (isFinite(n)?n:0).toFixed(d==null?4:d)},
+es=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var K=[{k:'Nilai',c:'C1',min:0,max:100,st:1,sc:'0–100',h:'#4D7CFE',r:'Rata-rata nilai matkul prasyarat'},
+{k:'Tes Bakat',c:'C2',min:0,max:100,st:1,sc:'0–100',h:'#22D3EE',r:'Skor bakat kecocokan bidang'},
+{k:'Minat',c:'C3',min:1,max:5,st:1,sc:'1–5',h:'#A8E619',r:'Keinginan pribadi masuk bidang'},
+{k:'Quota',c:'C4',min:1,max:5,st:1,sc:'1–5',h:'#F43F8E',r:'5 = quota paling longgar'},
+{k:'Biaya (jt)',c:'C5',min:.5,max:50,st:.5,sc:'Rp juta',h:'#FFB224',r:'Semakin murah semakin baik'}];
+var SEED=[['Rekayasa Perangkat Lunak','RPL','#4D7CFE',88,84,5,4,12.5],['Jaringan & Infrastruktur','JRK','#22D3EE',82,78,3,5,10],
+['Data Science & AI','DSAI','#A8E619',90,92,4,2,14.5],['Keamanan Siber','SIBER','#F43F8E',85,88,4,3,13],['Multimedia & UI/UX','MMUX','#FFB224',80,76,3,4,11.5]];
+var PR={'Seimbang':[20,20,20,20,20],'Akademik':[35,35,10,5,15],'Minat & Bakat':[15,25,35,10,15],'Hemat Biaya':[15,15,15,15,40],'Quota Longgar':[15,15,20,35,15]};
+var TABS=['Alternatif','Kriteria & Metode','Bobot dan jenis','Perhitungan','Ranking & Grafik','Hasil akhir','Laporan','Kesimpulan keputusan'];
+var S={m:'SAW',nm:'Alif Najwan Azhim Muntazhar',nim:'13182520049',w:[25,25,20,10,20],t:['b','b','b','b','c'],a:[]},R={},tab=0;
+function seed(){S.a=SEED.map(function(r){return{n:r[0],s:r[1],h:r[2],v:r.slice(3)};});}
+try{var sv=JSON.parse(localStorage.getItem('spk-v4'));if(sv&&sv.a&&sv.a.length)S=sv;else seed();}catch(e){seed();}
+function save(){try{localStorage.setItem('spk-v4',JSON.stringify(S));}catch(e){}}
+function calc(){
+ var sum=S.w.reduce(function(a,b){return a+b},0),w=sum>0?S.w.map(function(x){return x/sum}):K.map(function(){return .2});
+ var col=K.map(function(_,j){return S.a.map(function(a){return cl(+a.v[j]||0,K[j].min,K[j].max)})});
+ var Rn=K.map(function(_,j){var c=col[j],mx=Math.max.apply(null,c),mn=Math.min.apply(null,c);
+  return c.map(function(x){return S.t[j]==='b'?(mx>0?x/mx:0):(x>0?mn/x:0)})});
+ var Rw=K.map(function(_,j){return col[j].map(function(x){return Math.pow(Math.max(x,1e-4),S.t[j]==='b'?w[j]:-w[j])})});
+ var Sw=S.a.map(function(_,i){return Rw.reduce(function(p,r){return p*r[i]},1)}),tS=Sw.reduce(function(a,b){return a+b},0)||1;
+ var V={SAW:S.a.map(function(_,i){return w.reduce(function(s,wj,j){return s+wj*Rn[j][i]},0)}),WP:Sw.map(function(x){return x/tS})};
+ function ord(v){return v.map(function(x,i){return i}).sort(function(a,b){return v[b]-v[a]})}
+ R={sum:sum,w:w,col:col,Rn:Rn,Rw:Rw,Sw:Sw,V:V,o:{SAW:ord(V.SAW),WP:ord(V.WP)}};
+}
+function C(){return R.V[S.m]}function O(){return S.m==='SAW'?'WP':'SAW'}function ord(){return R.o[S.m]}
+function gap(){var o=ord(),v=C();return o.length>1?v[o[0]]-v[o[1]]:1}
+function lvl(){var g=gap();return g>=.08?['TINGGI','#2FD980']:g>=.03?['SEDANG','#FFB224']:['RENDAH','#FF5D5D']}
+function conc(){var o=ord(),v=C(),ov=R.V[O()],oo=R.o[O()],L=lvl();
+ var x='Berdasarkan metode '+(S.m==='SAW'?'Simple Additive Weighting (SAW)':'Weighted Product (WP)')+' terhadap '+S.a.length+' alternatif dan 5 kriteria dengan bobot efektif '+K.map(function(k,j){return k.c+' '+(R.w[j]*100).toFixed(1)+'%'}).join(', ')+', rekomendasi utama adalah '+S.a[o[0]].n+' dengan nilai preferensi V = '+f(v[o[0]])+' ('+(v[o[0]]*100).toFixed(1)+'%). ';
+ if(o[1]!=null)x+='Peringkat kedua '+S.a[o[1]].n+' (V = '+f(v[o[1]])+'), selisih '+f(gap())+' sehingga tingkat keyakinan tergolong '+L[0]+'. ';
+ return x+(o[0]===oo[0]?'Metode pembanding '+O()+' menghasilkan rekomendasi yang sama, sehingga hasil konsisten dan layak dijadikan dasar keputusan.':'Metode pembanding '+O()+' memilih '+S.a[oo[0]].n+'; disarankan meninjau ulang bobot sebelum menetapkan pilihan.');}
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3200);}
+function head(s){return '<thead><tr><th>ALTERNATIF</th>'+K.map(function(k,j){return '<th>'+k.c+'<small>'+S.t[j]+' w='+f(R.w[j],3)+'</small></th>'}).join('')+(s?'<th>S</th>':'')+'</tr></thead>'}
+function draw(skipTable){
+ calc();
+ $('#sm').textContent=R.sum;$('#hm').textContent=S.m;$('#run').innerHTML='▶ <span>Jalankan '+S.m+'</span>';
+ $('#ms').className=S.m==='SAW'?'on':'';$('#mw').className=S.m==='WP'?'on':'';
+ if(!skipTable){
+  $('#th').innerHTML='<tr><th>ALTERNATIF KONSENTRASI</th>'+K.map(function(k){return '<th>'+k.c+' · '+k.k.toUpperCase()+'<small>'+k.sc+'</small></th>'}).join('')+'</tr>';
+  $('#tb').innerHTML=S.a.map(function(a,i){return '<tr><td><span class="dot" style="--h:'+a.h+'"></span><span class="code" style="--h:'+a.h+'">A'+(i+1)+'</span> <input class="nm" data-i="'+i+'" value="'+es(a.n)+'" style="width:calc(100% - 62px)"></td>'+
+   K.map(function(k,j){return '<td><input class="nu" type="number" data-i="'+i+'" data-j="'+j+'" value="'+a.v[j]+'" min="'+k.min+'" max="'+k.max+'" step="'+k.st+'"></td>'}).join('')+'</tr>'}).join('');
+ }
+ $('#kt').innerHTML=K.map(function(k,j){return '<tr><td class="mono">'+k.c+'</td><td><b>'+k.k+'</b></td><td>'+k.sc+'</td><td>'+(S.t[j]==='b'?'Benefit ↑':'Cost ↓')+'</td><td>'+k.r+'</td></tr>'}).join('');
+ $('#wl').innerHTML=K.map(function(k,j){return '<div class="crow" style="--h:'+k.h+'"><div class="cc">'+k.c+'</div><div class="ci"><b>'+k.k+'</b><span>'+k.r+' · '+k.sc+'</span></div>'+
+  '<div class="ts"><button data-t="b" data-j="'+j+'" class="'+(S.t[j]==='b'?'ob':'')+'">BENEFIT</button><button data-t="c" data-j="'+j+'" class="'+(S.t[j]==='c'?'oc':'')+'">COST</button></div>'+
+  '<div class="sl"><input type="range" min="0" max="100" value="'+S.w[j]+'" data-w="'+j+'" style="--h:'+k.h+';background:linear-gradient(90deg,'+k.h+' '+S.w[j]+'%,rgba(147,160,196,.18) '+S.w[j]+'%)"><input class="nu" type="number" min="0" max="100" value="'+S.w[j]+'" data-w="'+j+'" style="width:58px"></div>'+
+  '<div class="ef">'+(R.w[j]*100).toFixed(1)+'%<small>EFEKTIF</small></div></div>'}).join('');
+ $('#ps').innerHTML=Object.keys(PR).map(function(p){return '<button class="chip" data-p="'+p+'">'+p+'</button>'}).join('');
+ var wp=S.m==='WP';
+ $('#mn').textContent=wp?'Mode WP: faktor berpangkat ±w, produk S per baris, lalu V = S/ΣS.':'Mode SAW: normalisasi min-max per kolom sesuai jenis, lalu V = Σ w·r.';
+ $('#rt').textContent=wp?'x^±w':'R';$('#rn').textContent=wp?'Faktor terbobot — pangkat negatif untuk cost':'Matriks ternormalisasi (0–1)';
+ $('#mx').innerHTML=head(0)+'<tbody>'+S.a.map(function(a,i){return '<tr><td><span class="code" style="--h:'+a.h+';color:'+a.h+'">A'+(i+1)+'</span> '+es(a.n)+'</td>'+K.map(function(k,j){return '<td>'+(j===4?f(R.col[j][i],1):R.col[j][i])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+ var RR=wp?R.Rw:R.Rn;
+ $('#mr').innerHTML=head(wp)+'<tbody>'+S.a.map(function(a,i){return '<tr><td><span style="color:'+a.hue+'"></span><span class="code" style="color:'+a.h+'">A'+(i+1)+'</span> '+es(a.n)+'</td>'+K.map(function(k,j){return '<td>'+f(RR[j][i])+'</td>'}).join('')+(wp?'<td class="v">'+f(R.Sw[i])+'</td>':'')+'</tr>'}).join('')+'</tbody>';
+ $('#mv').innerHTML='<thead><tr><th>#</th><th>ALTERNATIF</th><th>V · '+S.m+'</th><th>V · '+O()+'</th></tr></thead><tbody>'+ord().map(function(i,k){return '<tr><td>'+(k+1)+'</td><td><span class="code" style="color:'+S.a[i].h+'">A'+(i+1)+'</span> '+es(S.a[i].n)+'</td><td class="v">'+f(C()[i])+'</td><td>'+f(R.V[O()][i])+'</td></tr>'}).join('')+'</tbody>';
+ var t=ord()[0],tm=wp?K.map(function(k,j){return f(R.col[j][t],1)+'^('+(S.t[j]==='c'?'−':'+')+f(R.w[j],3)+')'}).join(' × '):K.map(function(k,j){return f(R.w[j],3)+'×'+f(R.Rn[j][t],3)}).join(' + ');
+ $('#fs').innerHTML='<em>CONTOH PERHITUNGAN '+S.m+' — A'+(t+1)+' '+es(S.a[t].n.toUpperCase())+'</em>'+(wp?'S = '+tm+' = '+f(R.Sw[t])+' → V = <b>'+f(C()[t])+'</b>':'V = '+tm+' = <b>'+f(C()[t])+'</b>');
+ var v=C(),o=ord(),mx=Math.max.apply(null,v)||1,mo=Math.max.apply(null,R.V[O()])||1,L=lvl(),ag=o[0]===R.o[O()][0];
+ var pod=function(i,p){if(i==null)return '<div></div>';var a=S.a[i];return '<div class="pd p'+p+'" style="--h:'+a.h+';animation-delay:'+(p*90)+'ms"><div class="pm">'+p+'</div><b>'+es(a.n)+'</b><div class="pv">'+f(v[i])+'</div><div style="height:'+[0,74,44,24][p]+'px"></div></div>'};
+ $('#pod').innerHTML=pod(o[1],2)+pod(o[0],1)+pod(o[2],3);
+ $('#rl').innerHTML=o.map(function(i,k){var a=S.a[i];return '<div class="rk"><span class="rn">'+(k+1)+'</span><div><b>'+es(a.n)+'</b><small>A'+(i+1)+' · '+a.s+' · '+O()+' #'+(R.o[O()].indexOf(i)+1)+'</small></div>'+
+  '<div><div class="tk"><div class="fl" style="width:'+(v[i]/mx*100)+'%;background:'+a.h+'"></div></div><div class="tk" style="height:4px;margin-top:4px"><div class="fl" style="width:'+(R.V[O()][i]/mo*100)+'%;background:repeating-linear-gradient(45deg,#93A0C4 0 3px,transparent 3px 6px)"></div></div></div>'+
+  '<div class="rv">'+f(v[i])+'<small>'+O()+' '+f(R.V[O()][i])+'</small></div></div>'}).join('');
+ var W=740,H=280,L2=44,T=18,B=48,pw=W-L2-12,ph=H-T-B,gw=pw/S.a.length,bw=Math.min(24,gw*.26),s='<defs><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(147,160,196,.12)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#93A0C4" stroke-width="2"/></pattern></defs>';
+ for(var g=0;g<=4;g++){var y=T+ph-g/4*ph;s+='<line x1="'+L2+'" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" stroke="rgba(122,144,255,.13)"/><text x="'+(L2-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#5D6A93" font-family="monospace">'+(g/4).toFixed(2)+'</text>'}
+ S.a.forEach(function(a,i){var x=L2+gw*i+gw/2,h1=Math.max(R.V.SAW[i]*ph,1.5),h2=Math.max(R.V.WP[i]*ph,1.5);
+  s+='<rect x="'+(x-bw-3)+'" y="'+(T+ph-h1)+'" width="'+bw+'" height="'+h1+'" rx="4" fill="'+a.h+'"/><rect x="'+(x+3)+'" y="'+(T+ph-h2)+'" width="'+bw+'" height="'+h2+'" rx="4" fill="url(#ht)" stroke="'+a.h+'"/>'+
+  '<text x="'+(x-bw/2-3)+'" y="'+(T+ph-h1-5)+'" text-anchor="middle" font-size="9" fill="#EAF0FF" font-family="monospace">'+f(R.V.SAW[i],3)+'</text>'+
+  '<text x="'+(x+bw/2+3)+'" y="'+(T+ph-h2-5)+'" text-anchor="middle" font-size="9" fill="#93A0C4" font-family="monospace">'+f(R.V.WP[i],3)+'</text>'+
+  '<text x="'+x+'" y="'+(H-26)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+a.h+'" font-family="monospace">A'+(i+1)+'</text>'+
+  '<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="10" fill="#93A0C4">'+a.s+'</text>'});
+ $('#cv').innerHTML=s;
+ var top=S.a[o[0]];
+ $('#hwin').innerHTML='<span class="wi" style="--h:'+top.h+'">'+top.s.slice(0,3)+'</span><div><small>REKOMENDASI #1</small><h3>'+es(top.n)+'</h3></div><div class="wv"><b>'+f(v[o[0]])+'</b><span>NILAI V</span></div>';
+ $('#hbars').innerHTML=o.map(function(i){var a=S.a[i];return '<div class="bar"><span style="color:'+a.h+'">'+a.s+'</span><div class="tk"><div class="fl" style="width:'+(v[i]/mx*100)+'%;background:'+a.h+'"></div></div><span>'+f(v[i])+'</span></div>'}).join('');
+ var pills='<div class="meta"><span class="pill '+(ag?'ok':'wn')+'">'+(ag?'SAW & WP SEPAKAT ✓':'BERBEDA · '+O()+' → '+S.a[R.o[O()][0]].s)+'</span><span class="pill">KEYAKINAN '+L[0]+'</span><span class="pill">SELISIH '+f(gap())+'</span><span class="pill">Σ BOBOT '+R.sum+'</span></div>';
+ $('#ha').innerHTML='<h3>Rekomendasi: <b>'+es(top.n)+'</b></h3><p>'+es(conc())+'</p>'+pills;
+ $('#ks').innerHTML='<h3>Kesimpulan untuk <b>'+es(S.nm||'mahasiswa')+'</b></h3><p>'+es(conc())+'</p>'+pills;
+ $('#rp').innerHTML=report();save();
+}
+function report(){
+ var o=ord(),v=C(),d=new Date(),wp=S.m==='WP',RR=wp?R.Rw:R.Rn;
+ var hd='<tr><th>KODE</th><th>ALTERNATIF</th>'+K.map(function(k){return '<th class="n">'+k.c+'</th>'}).join('')+(wp?'<th class="n">S</th>':'')+'</tr>';
+ return '<div class="paper"><div class="kop"><b>UNIVERSITAS MUHAMMADIYAH SEMARANG</b><div>PROGRAM STUDI S1 INFORMATIKA — FAKULTAS TEKNIK</div><small>Sistem Pendukung Keputusan Pemilihan Konsentrasi Mahasiswa</small></div>'+
+ '<div class="judul">LAPORAN HASIL KEPUTUSAN</div><div class="nom">Pemilihan Konsentrasi Mahasiswa · No. '+es((S.nim||'MHS').replace(/\s/g,''))+'/SPK-'+S.m+'/'+d.getFullYear()+'</div>'+
+ '<div class="idg"><div><span>Nama Mahasiswa</span><b>: '+es(S.nm||'—')+'</b></div><div><span>Tanggal</span><b>: '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</b></div>'+
+ '<div><span>NIM</span><b>: '+es(S.nim||'—')+'</b></div><div><span>Metode SPK</span><b>: '+(S.m==='SAW'?'Simple Additive Weighting':'Weighted Product')+'</b></div></div>'+
+ '<h4>A. Kriteria, Bobot, dan Jenis</h4><table><thead><tr><th>KODE</th><th>KRITERIA</th><th>SKALA</th><th>JENIS</th><th class="n">BOBOT</th><th class="n">EFEKTIF</th></tr></thead><tbody>'+K.map(function(k,j){return '<tr><td>'+k.c+'</td><td>'+k.k+'</td><td>'+k.sc+'</td><td>'+(S.t[j]==='b'?'Benefit':'Cost')+'</td><td class="n">'+S.w[j]+'</td><td class="n">'+(R.w[j]*100).toFixed(1)+'%</td></tr>'}).join('')+'</tbody></table>'+
+ '<h4>B. Matriks Keputusan (X)</h4><table><thead>'+hd.replace(wp?'<th class="n">S</th>':'','')+'</thead><tbody>'+S.a.map(function(a,i){return '<tr><td>A'+(i+1)+'</td><td>'+es(a.n)+'</td>'+K.map(function(k,j){return '<td class="n">'+(j===4?f(R.col[j][i],1):R.col[j][i])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'+
+ '<h4>C. '+(wp?'Faktor Terbobot & Produk S':'Matriks Ternormalisasi (R)')+'</h4><table><thead>'+hd+'</thead><tbody>'+S.a.map(function(a,i){return '<tr><td>A'+(i+1)+'</td><td>'+es(a.n)+'</td>'+K.map(function(k,j){return '<td class="n">'+f(RR[j][i])+'</td>'}).join('')+(wp?'<td class="n">'+f(R.Sw[i])+'</td>':'')+'</tr>'}).join('')+'</tbody></table>'+
+ '<h4>D. Ranking Nilai Preferensi</h4><table><thead><tr><th class="n">#</th><th>ALTERNATIF</th><th class="n">V · '+S.m+'</th><th class="n">V · '+O()+'</th></tr></thead><tbody>'+o.map(function(i,k){return '<tr'+(k===0?' class="top"':'')+'><td class="n">'+(k+1)+'</td><td>A'+(i+1)+' — '+es(S.a[i].n)+'</td><td class="n">'+f(v[i])+'</td><td class="n">'+f(R.V[O()][i])+'</td></tr>'}).join('')+'</tbody></table>'+
+ '<h4>E. Kesimpulan Keputusan</h4><div class="kotak">'+es(conc())+'</div>'+
+ '<div class="ttd"><div>Mengetahui,<br>Dosen Pembimbing Akademik<i></i><b>(............................)</b></div><div>Semarang, '+d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'<br>Mahasiswa<i></i><b>'+es(S.nm||'............................')+'</b><br>NIM. '+es(S.nim||'')+'</div></div></div>';
+}
+$('#tabs').innerHTML=TABS.map(function(t,i){return '<button class="tb'+(i===0?' on':'')+'" data-tab="'+i+'">'+(i+1)+'. '+t+'</button>'}).join('');
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t.dataset.tab!=null){tab=+t.dataset.tab;[].forEach.call(document.querySelectorAll('.tb'),function(b,i){b.classList.toggle('on',i===tab)});
+  [].forEach.call(document.querySelectorAll('.panel'),function(p,i){p.classList.toggle('on',i===tab)});window.scrollTo({top:document.querySelector('.tabs').offsetTop-80,behavior:'smooth'});}
+ else if(t.dataset.t){S.t[+t.dataset.j]=t.dataset.t;draw();}
+ else if(t.dataset.p){S.w=PR[t.dataset.p].slice();draw();toast('Preset '+t.dataset.p+' diterapkan.');}
+ else if(t.id==='ms'){S.m='SAW';draw();toast('Metode aktif: SAW');}
+ else if(t.id==='mw'){S.m='WP';draw();toast('Metode aktif: WP');}
+ else if(t.id==='run'||t.parentNode.id==='run'){draw();tab=4;[].forEach.call(document.querySelectorAll('.tb'),function(b,i){b.classList.toggle('on',i===4)});
+  [].forEach.call(document.querySelectorAll('.panel'),function(p,i){p.classList.toggle('on',i===4)});
+  document.getElementById('p4').scrollIntoView({behavior:'smooth'});toast('Perhitungan '+S.m+' selesai — #1: '+S.a[ord()[0]].n);}
+ else if(t.id==='pdf'||t.parentNode.id==='pdf'){$('#print').innerHTML=report();setTimeout(function(){window.print()},50);}
+ else if(t.id==='rst'||t.parentNode.id==='rst'){seed();S.w=[25,25,20,10,20];S.t=['b','b','b','b','c'];S.m='SAW';draw();toast('Data direset ke kondisi awal.');}
+});
+document.addEventListener('input',function(e){
+ var el=e.target;
+ if(el.id==='nm'){S.nm=el.value;draw(1);return}
+ if(el.id==='nim'){S.nim=el.value;draw(1);return}
+ if(el.dataset.w!=null){var j=+el.dataset.w,v=cl(parseFloat(el.value)||0,0,100);S.w[j]=v;
+  var row=el.closest('.crow');row.querySelector('input[type=range]').value=v;row.querySelector('input[type=number]').value=v;
+  row.querySelector('input[type=range]').style.background='linear-gradient(90deg,'+K[j].h+' '+v+'%,rgba(147,160,196,.18) '+v+'%)';draw(1);return}
+ if(el.classList.contains('nm')){S.a[+el.dataset.i].n=el.value;draw(1);return}
+ if(el.classList.contains('nu')&&el.dataset.j!=null){var i=+el.dataset.i,j2=+el.dataset.j,k=K[j2],raw=parseFloat(el.value);
+  el.classList.toggle('bad',isFinite(raw)&&(raw<k.min||raw>k.max));S.a[i].v[j2]=isFinite(raw)?cl(raw,k.min,k.max):k.min;draw(1);}
+});
+document.addEventListener('change',function(e){var el=e.target;
+ if(el.classList.contains('nu')&&el.dataset.j!=null){var k=K[+el.dataset.j];el.value=cl(parseFloat(el.value)||k.min,k.min,k.max);el.classList.remove('bad');draw(1);}});
+window.addEventListener('beforeprint',function(){$('#print').innerHTML=report()});
+$('#nm').value=S.nm;$('#nim').value=S.nim;draw();
+</script></body></html>
